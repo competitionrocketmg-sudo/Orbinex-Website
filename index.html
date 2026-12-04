@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="/favicon.png">
 <title>Orbinex Security — Protecting What Connects Us</title>
-
+<link rel="icon" type="image/png" href="/favicon.png">
 <meta name="description"
       content="Orbinex Security helps businesses understand their website security through focused security checks and clear, practical reports.">
 
@@ -38,6 +37,11 @@
       content="https://orbinexsecurity.com/orbinex-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+  }
+</script>
 <style>
 /* ─── RESET & BASE ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -962,12 +966,12 @@ footer {
 }
 
 /* ─── SCROLL ANIMATIONS ─────────────────────────────────────────── */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.reveal.visible { opacity: 1; transform: none; }
+.js .reveal.visible { opacity: 1; transform: none; }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 .reveal-delay-3 { transition-delay: 0.3s; }
@@ -1254,6 +1258,7 @@ h1, h2, h3, h4,
 }
 
 .price-group-title {
+  display: block;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
@@ -2034,7 +2039,6 @@ h1, h2, h3, h4,
         </div>
       </div>
     </div>
-  </div>
 </section>
 
 
@@ -2127,12 +2131,12 @@ h1, h2, h3, h4,
         <!-- WEBSITE SIZE -->
 <div class="price-group">
 
-  <div class="price-group-title">
+  <label for="pageSlider" class="price-group-title">
     Number of website pages
     <span class="price-group-subtitle">
       Move the slider to roughly match the size of your website.
     </span>
-  </div>
+  </label>
 
   <div class="page-slider-wrap">
 
@@ -2288,7 +2292,7 @@ h1, h2, h3, h4,
           Estimated cost
         </div>
 
-        <div class="price-result-amount" id="estimatePrice">
+        <div class="price-result-amount" id="estimatePrice" role="status" aria-live="polite" aria-atomic="true">
           €70 – €95
         </div>
 
@@ -2370,11 +2374,12 @@ h1, h2, h3, h4,
   <div class="container">
     <div class="grid-2" style="gap:72px;">
       <div>
-        <div class="section-header center reveal"></div>
+        <div class="section-header center reveal">
           <div class="eyebrow">Why Orbinex</div>
           <h2>Security That Works as Hard as You Do</h2>
           <p>Clear communication, focused website checks, and practical advice. Orbinex Security helps you understand the findings and decide what to address next.</p>
-</div>
+        </div>
+      </div>
 
 <div class="why-grid reveal">
   <div class="why-item">
@@ -2438,14 +2443,7 @@ h1, h2, h3, h4,
   </div>
 </div>
       </div>
-      <div class="why-visual reveal reveal-delay-2">
-       
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
 </section>
 
 <div class="divider"></div>
@@ -2872,9 +2870,9 @@ h1, h2, h3, h4,
 </footer>
 
 <!-- Orbie — chatvenster op dezelfde pagina -->
-<div class="orbie-widget">
-  <aside id="orbiePanel" class="orbie-panel" aria-label="Orbie websitegids" aria-hidden="true" hidden>
-    <div class="orbie-panel-header" role="group" tabindex="0" aria-label="Sleep de balk om Orbie te verplaatsen; gebruik de pijltjestoetsen om hem te verplaatsen">
+<div class="orbie-widget" lang="en">
+  <aside id="orbiePanel" class="orbie-panel" aria-label="Orbie website guide" aria-hidden="true" hidden>
+    <div class="orbie-panel-header" role="group" tabindex="0" aria-label="Drag the bar to move Orbie; use the arrow keys to reposition it">
       <span class="orbie-avatar" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="7" y="10" width="34" height="30" rx="9" fill="#30393E" stroke="#A8B7BE" stroke-width="2"/>
@@ -2883,32 +2881,32 @@ h1, h2, h3, h4,
           <path d="M18 32H30" stroke="#A8B7BE" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </span>
-      <div class="orbie-heading"><strong>Orbie</strong><span>Orbinex websitegids</span></div>
-      <span class="orbie-mode">Gidsmodus</span>
-      <button id="orbieReset" class="orbie-reset" type="button" aria-label="Nieuw gesprek starten" title="Nieuw gesprek starten">
+      <div class="orbie-heading"><strong>Orbie</strong><span>Orbinex website guide</span></div>
+      <span class="orbie-mode">Guide mode</span>
+      <button id="orbieReset" class="orbie-reset" type="button" aria-label="Start a new conversation" title="Start a new conversation">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4.9 9a7.5 7.5 0 0112.4-2.2L20 12M4 17v-5h5m10.1 3a7.5 7.5 0 01-12.4 2.2L4 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button id="orbieClose" class="orbie-close" type="button" aria-label="Orbie sluiten">×</button>
+      <button id="orbieClose" class="orbie-close" type="button" aria-label="Close Orbie">×</button>
     </div>
     <div id="orbieMessages" class="orbie-messages" role="log" aria-live="polite" aria-relevant="additions text">
-      <div class="orbie-message orbie-message--assistant"><p>Hoi, ik ben Orbie. Ik geef heldere uitleg over de diensten, werkwijze en prijsindicatie van Orbinex.</p></div>
+      <div class="orbie-message orbie-message--assistant"><p>Hi, I’m Orbie. I explain Orbinex services, how the process works, and what the price estimate means.</p></div>
     </div>
     <div id="orbieSuggestions" class="orbie-suggestions">
-      <p class="orbie-suggestions-label">Veelgestelde vragen</p>
-      <button class="orbie-suggestion" type="button" data-orbie-prompt="Wat controleert Orbinex?"><span>Wat controleert Orbinex?</span><span aria-hidden="true">›</span></button>
-      <button class="orbie-suggestion" type="button" data-orbie-prompt="Hoe wordt de prijs bepaald?"><span>Hoe wordt de prijs bepaald?</span><span aria-hidden="true">›</span></button>
+      <p class="orbie-suggestions-label">Example questions</p>
+      <button class="orbie-suggestion" type="button" data-orbie-prompt="What does Orbinex check?"><span>What does Orbinex check?</span><span aria-hidden="true">›</span></button>
+      <button class="orbie-suggestion" type="button" data-orbie-prompt="How is the price estimated?"><span>How is the price estimated?</span><span aria-hidden="true">›</span></button>
     </div>
     <form id="orbieForm" class="orbie-composer">
-      <label class="orbie-sr-only" for="orbieInput">Stel een vraag aan Orbie</label>
-      <textarea id="orbieInput" class="orbie-input" rows="1" maxlength="500" placeholder="Stel je vraag aan Orbie…"></textarea>
-      <button class="orbie-send" type="submit" aria-label="Verstuur vraag">
+      <label class="orbie-sr-only" for="orbieInput">Ask Orbie a question</label>
+      <textarea id="orbieInput" class="orbie-input" rows="1" maxlength="500" placeholder="Ask Orbie a question…"></textarea>
+      <button class="orbie-send" type="submit" aria-label="Send question">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3L10.8 13.2M21 3l-6.5 18-3.7-7.3L3.5 10 21 3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </form>
-    <p class="orbie-hint">Enter verstuurt · Shift+Enter voor een nieuwe regel</p>
-    <p class="orbie-privacy">Deel geen wachtwoorden of toegangscodes in de chat.</p>
+    <p class="orbie-hint">Enter sends · Shift+Enter adds a new line</p>
+    <p class="orbie-privacy">Do not share passwords or access codes in the chat.</p>
   </aside>
-  <button id="orbieToggle" class="orbie-launcher" type="button" aria-controls="orbiePanel" aria-expanded="false" aria-label="Open Orbie op deze pagina">
+  <button id="orbieToggle" class="orbie-launcher" type="button" aria-controls="orbiePanel" aria-expanded="false" aria-label="Open Orbie on this page">
     <span class="orbie-avatar" aria-hidden="true">
       <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="7" y="10" width="34" height="30" rx="9" fill="#30393E" stroke="#A8B7BE" stroke-width="2"/>
@@ -2917,7 +2915,7 @@ h1, h2, h3, h4,
         <path d="M18 32H30" stroke="#A8B7BE" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </span>
-    <span class="orbie-launcher-copy"><strong>Orbie</strong><span>Websitegids</span></span>
+    <span class="orbie-launcher-copy"><strong>Orbie</strong><span>Website guide</span></span>
   </button>
 </div>
 <script>
@@ -2938,7 +2936,7 @@ h1, h2, h3, h4,
     panel.hidden = !open;
     panel.setAttribute('aria-hidden', String(!open));
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Sluit Orbie op deze pagina' : 'Open Orbie op deze pagina');
+    toggle.setAttribute('aria-label', open ? 'Close Orbie on this page' : 'Open Orbie on this page');
     if (open) {
       requestAnimationFrame(() => {
         if (savedPanelPosition) applyPanelPosition(savedPanelPosition.left, savedPanelPosition.top);
@@ -2959,40 +2957,40 @@ h1, h2, h3, h4,
   }
 
   function replyTo(question) {
-    const q = question.toLocaleLowerCase('nl-BE');
-    if (/(prijs|kost|du(u|i)r|budget|raming)/.test(q)) {
-      return 'De prijsindicatie is gebaseerd op het geschatte aantal pagina’s en de gekozen diepgang. Je kunt beide opties aanpassen in de prijsindicatie op deze website. De definitieve scope en prijs worden vooraf besproken.';
+    const q = question.toLocaleLowerCase('en');
+    if (/(how much|price|cost|expens|budget|estimat|pricing|quote|fee)/.test(q)) {
+      return 'The price estimate is based on the approximate number of pages and the selected assessment depth. You can adjust both options in the price estimator on this website. The final scope and price are agreed in advance.';
     }
-    if (/(proces|werkwijze|verloop|stappen|aanvraag|rapport|hoe werkt)/.test(q)) {
-      return 'Je stuurt een aanvraag met de website en je vraag. Daarna worden scope en toestemming afgestemd. Na de afgesproken controle ontvang je een rapport met bevindingen en praktische vervolgstappen.';
+    if (/(process|workflow|steps?|request|report|how does it work|what happens)/.test(q)) {
+      return 'Send a request with your website and question. We then agree on the scope and permission. After the agreed check, you receive a report with findings and practical next steps.';
     }
-    if (/(contact|mail|email|bereik|formulier)/.test(q)) {
-      return 'Je kunt het contactformulier op deze website gebruiken of mailen naar orbinex.cybersecurity@gmail.com. Deel geen wachtwoorden of toegangscodes.';
+    if (/(contact|mail|email|reach|form|message)/.test(q)) {
+      return 'Use the contact form on this website or email orbinex.cybersecurity@gmail.com. Do not share passwords or access codes.';
     }
-    if (/(monitor|beheer|onderhoud|doorlopend|infrastructuur)/.test(q)) {
-      return 'Orbinex richt zich op website security checks en duidelijke rapportage. Infrastructuurbeheer en doorlopende monitoring vallen buiten de huidige dienst.';
+    if (/(monitor|manage|management|maintenance|ongoing|infrastructure)/.test(q)) {
+      return 'Orbinex focuses on website security checks and clear reports. Infrastructure management and ongoing monitoring are outside the current service.';
     }
-    if (/(check|scan|controle|ssl|https|header|kwetsbaar|beveilig|security|dienst|website)/.test(q)) {
-      return 'Orbinex kan onder meer SSL/HTTPS, security headers, zichtbare login- of beheerderspagina’s en softwareversies beoordelen. De controle blijft beperkt tot de vooraf afgesproken scope en gebeurt met toestemming van de eigenaar.';
+    if (/(check|scan|review|ssl|https|header|vulnerab|secur|service|website|assessment)/.test(q)) {
+      return 'Orbinex can review SSL/HTTPS, security headers, publicly visible login or admin pages, and software versions. Every check stays within an agreed scope and is done with the owner’s permission.';
     }
-    return 'Daar heb ik geen gericht antwoord op. Ik kan geen specifieke website bekijken of scannen, maar je kunt je vraag via het contactformulier verder toelichten.';
+    return 'I can explain the security check, the process, pricing, and how to get in touch. I can’t inspect or scan a specific website. Try an example question or rephrase your question.';
   }
 
   function actionFor(question) {
-    const q = question.toLocaleLowerCase('nl-BE');
-    if (/(prijs|kost|du(u|i)r|budget|raming)/.test(q)) {
-      return { label: 'Bekijk de prijsindicatie', href: '#pricing' };
+    const q = question.toLocaleLowerCase('en');
+    if (/(how much|price|cost|expens|budget|estimat|pricing|quote|fee)/.test(q)) {
+      return { label: 'View the price estimate', href: '#pricing' };
     }
-    if (/(contact|mail|email|bereik|formulier)/.test(q)) {
-      return { label: 'Neem contact op', href: '#contact' };
+    if (/(contact|mail|email|reach|form|message)/.test(q)) {
+      return { label: 'Get in touch', href: '#contact' };
     }
-    if (/(proces|werkwijze|verloop|stappen|aanvraag|rapport|hoe werkt)/.test(q)) {
-      return { label: 'Bespreek een securitycheck', href: '#contact' };
+    if (/(process|workflow|steps?|request|report|how does it work|what happens)/.test(q)) {
+      return { label: 'Discuss a security check', href: '#contact' };
     }
-    if (/(check|scan|controle|ssl|https|header|kwetsbaar|beveilig|security|dienst|website)/.test(q)) {
-      return { label: 'Bekijk de diensten', href: '#services' };
+    if (/(check|scan|review|ssl|https|header|vulnerab|secur|service|website|assessment)/.test(q)) {
+      return { label: 'Explore the services', href: '#services' };
     }
-    return { label: 'Neem contact op', href: '#contact' };
+    return { label: 'Get in touch', href: '#contact' };
   }
 
   function addAction(bubble, action) {
@@ -3097,7 +3095,7 @@ h1, h2, h3, h4,
   close.addEventListener('click', () => setOpen(false));
   reset.addEventListener('click', () => {
     messages.replaceChildren();
-    addMessage('Hoi, ik ben Orbie. Ik geef heldere uitleg over de diensten, werkwijze en prijsindicatie van Orbinex.', 'assistant');
+    addMessage('Hi, I’m Orbie. I explain Orbinex services, how the process works, and what the price estimate means.', 'assistant');
     suggestions.hidden = false;
     input.value = '';
     messages.scrollTop = 0;
@@ -3324,7 +3322,7 @@ contactForm.addEventListener('submit', async (event) => {
 
   try {
     const response = await fetch(
-      'http://127.0.0.1:3000/api/security-check',
+      '/api/security-check',
       {
         method: 'POST',
         headers: {
@@ -3474,3 +3472,4 @@ document.querySelectorAll('.card').forEach(card => {
 </script>
 </body>
 </html>
+
